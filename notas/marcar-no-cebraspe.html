@@ -1,0 +1,46 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Marcar ou deixar em branco no Cebraspe? — Rafael Monteiro</title>
+<meta name="description" content="Esperança matemática de marcar item incerto em prova certo/errado: acima de 50% de certeza, deixar em branco joga ponto fora.">
+<style>
+:root{color-scheme:light dark;--fg:#17202a;--muted:#5b6b7a;--line:#d8e0e7;--accent:#14532d;--bg:#fff;--card:#f6f8f7}
+@media(prefers-color-scheme:dark){:root{--fg:#e8edf0;--muted:#a7b4be;--line:#34424d;--accent:#7fd6a4;--bg:#11181d;--card:#18222a}}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--fg);background:var(--bg);line-height:1.65}
+header,main,footer{max-width:880px;margin:auto;padding:24px}header{border-bottom:1px solid var(--line)}
+nav{display:flex;gap:16px;flex-wrap:wrap}nav a{color:var(--accent);text-decoration:none;font-weight:600}
+h1{font-size:2rem;line-height:1.2;margin:.4em 0}h2{margin-top:1.8em}.muted{color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin:14px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+a{color:var(--accent)}table{border-collapse:collapse;width:100%;margin:14px 0}th,td{border:1px solid var(--line);padding:8px 10px;text-align:right}th:first-child,td:first-child{text-align:left}.bar{height:14px;background:var(--accent);border-radius:4px;min-width:2px}footer{border-top:1px solid var(--line);color:var(--muted);font-size:.92rem}
+</style></head><body>
+<header><nav><a href="../index.html">Início</a><a href="../ferramentas.html">Ferramentas</a><a href="../painel-fundamentalista/">Painel fundamentalista</a><a href="../notas/index.html">Notas técnicas</a><a href="../curiosidades-matematicas/">Curiosidades matemáticas</a><a href="../leituras.html">Leituras recomendadas</a><a href="../sobre.html">Sobre e contato</a></nav></header>
+<main>
+<h1>Marcar ou deixar em branco no Cebraspe?</h1>
+<p>Uma vez trabalhei dando aula de RLM e estatística para um site de concursos e fiz um artigo maneiro sobre isso.</p>
+<p>Já vi muita gente, e até professor, falando: "se tem dúvida, no CESPE, melhor não marcar para não perder pontos". Eu ouvia isso e pensava: cara, como podem ser tão enviesados pelo medo?</p>
+<p>A dúvida de todo mundo era a mesma: na prova do Cebraspe, onde uma errada anula uma certa, vale a pena chutar ou deixar em branco? A resposta é que não tem resposta única. Depende da sua esperança matemática.</p>
+<h2>Chute puro: esperança zero</h2>
+<p>Sem certeza nenhuma, a chance é 50% de acertar e 50% de errar. Com acerto valendo +1, erro -1 e branco 0, a esperança é 0,5 × 1 + 0,5 × (-1) = 0. O puro chute não ajuda nem prejudica, em média. Mas esperança zero não é risco zero: em 20 itens no escuro, o desvio do saldo é de cerca de 4,5 pontos.</p>
+<h2>Acima de 50%, deixar em branco joga ponto fora</h2>
+<p>Quando você elimina uma leitura, tem uma intuição forte ou lembra de ter visto aquilo, a chance já não é 50%. Com 70% de certeza, a esperança é 0,7 × 1 + 0,3 × (-1) = 0,4 ponto por item. Multiplicado por 10 ou 15 itens, vira ponto líquido decisivo. Deixar em branco com 60% ou 70% de certeza é jogar ponto fora.</p>
+<p>A regra geral: esperança por item = 2p - 1, onde p é a probabilidade de acerto.</p>
+<table>
+<tr><th>Probabilidade de acerto</th><th>Esperança por item</th><th>Em 20 itens</th><th>Prob. de saldo positivo</th><th></th></tr>
+<tr><td>50%</td><td>0,00</td><td>0,0</td><td>41,2%</td><td><div class="bar" style="width:41%"></div></td></tr>
+<tr><td>55%</td><td>+0,10</td><td>+2,0</td><td>59,1%</td><td><div class="bar" style="width:59%"></div></td></tr>
+<tr><td>60%</td><td>+0,20</td><td>+4,0</td><td>75,5%</td><td><div class="bar" style="width:76%"></div></td></tr>
+<tr><td>65%</td><td>+0,30</td><td>+6,0</td><td>87,8%</td><td><div class="bar" style="width:88%"></div></td></tr>
+<tr><td>70%</td><td>+0,40</td><td>+8,0</td><td>95,2%</td><td><div class="bar" style="width:95%"></div></td></tr>
+<tr><td>80%</td><td>+0,60</td><td>+12,0</td><td>99,7%</td><td><div class="bar" style="width:100%"></div></td></tr>
+</table>
+<p class="muted">Distribuição binomial exata para 20 itens incertos, código de simulação no repositório Matematica.</p>
+<h2>O corte muda a utilidade</h2>
+<p>Aprovação não é linear na nota, é uma função degrau no corte. Por isso a variância também decide. Quem está abaixo do corte deve arriscar mais: mesmo o chute puro cria chance de atravessar que o branco não cria. Quem está acima com folga deve proteger: marcar item de 55% pode derrubar uma nota que já passava. Perto do corte, a pergunta certa é se marcar aumenta a probabilidade de passar, não só a esperança. Mínimos por bloco entram na mesma conta.</p>
+<h2>Calibre a confiança, com registro</h2>
+<p>Tudo depende da sua probabilidade real quando você diz "tenho 70% de certeza", e quase todo mundo é confiante demais. O antídoto é registro: em simulados, anote a confiança antes do gabarito e, depois de algumas centenas de itens, compare o dito com o acertado. Confiança calibrada é o que transforma a fórmula em estratégia.</p>
+<div class="card">Não marque por medo nem deixe em branco por medo. Marque com probabilidade calibrada acima de 50%, ajuste o risco pela distância do corte e trate o chute puro como esperança zero com variância alta.</div>
+<p class="muted">Método, não recomendação pessoal de prova. Cada edital tem pesos, mínimos e cortes próprios; confira o seu antes de decidir.</p>
+<p><a href="index.html">Voltar às notas técnicas</a></p>
+</main>
+<footer>Rafael de Jesus Silva Monteiro · Ferramentas abertas e notas técnicas. Conteúdo informativo; não substitui o juízo nem a responsabilidade técnica do profissional.</footer>
+</body></html>
