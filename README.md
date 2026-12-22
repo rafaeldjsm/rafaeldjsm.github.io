@@ -16,6 +16,7 @@ Código-fonte do site [rafaeldjsm.github.io](https://rafaeldjsm.github.io/), HTM
 | `notas/index.html` | Notas técnicas |
 | `notas/press-em-avaliacao.html` | Por que não uso R² PRESS em avaliação de imóveis |
 | `notas/correlacao-parcial.html` | Correlação parcial sem controlar o preço |
+| `notas/marcar-no-cebraspe.html` | Marcar ou deixar em branco no Cebraspe? Esperança matemática acima de 50% |
 | `curiosidades-matematicas/index.html` | Curiosidades matemáticas: fractais de Julia, Mandelbrot, segmento aleatório no quadrado, Collatz |
 | `curiosidades-matematicas/gerar_graficos.py`, `gerar_collatz.py` | Scripts que geram as figuras da seção |
 | `leituras.html` | Leituras recomendadas |
