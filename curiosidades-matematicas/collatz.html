@@ -1,0 +1,39 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Collatz — Rafael Monteiro</title>
+<meta name="description" content="A conjectura de Collatz: trajetórias, tempo de parada até 100 mil e o que a simulação não prova. Figuras novas geradas em 22/12/2026.">
+<style>
+:root{color-scheme:light dark;--fg:#17202a;--muted:#5b6b7a;--line:#d8e0e7;--accent:#14532d;--bg:#fff;--card:#f6f8f7}
+@media(prefers-color-scheme:dark){:root{--fg:#e8edf0;--muted:#a7b4be;--line:#34424d;--accent:#7fd6a4;--bg:#11181d;--card:#18222a}}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--fg);background:var(--bg);line-height:1.65}
+header,main,footer{max-width:880px;margin:auto;padding:24px}header{border-bottom:1px solid var(--line)}
+nav{display:flex;gap:16px;flex-wrap:wrap}nav a{color:var(--accent);text-decoration:none;font-weight:600}
+h1{font-size:2rem;line-height:1.2;margin:.4em 0}h2{margin-top:1.8em}.muted{color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin:14px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+a{color:var(--accent)}footer{border-top:1px solid var(--line);color:var(--muted);font-size:.92rem}
+figure{margin:18px 0}figure img{width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
+figcaption{color:var(--muted);font-size:.92rem;margin-top:6px}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.95em}
+</style></head><body>
+<header><nav><a href="../index.html">Início</a><a href="../ferramentas.html">Ferramentas</a><a href="../painel-fundamentalista/">Painel fundamentalista</a><a href="../notas/index.html">Notas técnicas</a><a href="index.html">Curiosidades matemáticas</a><a href="../leituras.html">Leituras recomendadas</a><a href="../sobre.html">Sobre e contato</a></nav></header>
+<main>
+<h1>Collatz</h1>
+<section class="card"><h2>Origem das figuras, declarada</h2>
+<p>Na verificação de 22/12/2026, nenhum notebook sobre Collatz foi localizado no repositório <a href="https://github.com/rafaeldjsm/Matematica">Matematica</a>: a listagem da raiz e das subpastas não traz arquivo do tema, a busca de código por "collatz", "hailstone" e "3*n+1" retornou zero resultados, e os notebooks candidatos lidos (<code>fract_julia.ipynb</code>, <code>Seg_lin_proba.ipynb</code>, <code>Math_problems.ipynb</code>) não tratam do assunto. O que foi localizado foi apenas um script antigo contando iterações para n de 1 a 49, sem gráfico salvo. As figuras abaixo são, portanto, <strong>novas</strong>, geradas em 22/12/2026 pelo script <a href="gerar_collatz.py">gerar_collatz.py</a> a partir da regra clássica. Não são reprodução de notebook do Rafael.</p></section>
+<figure><img src="img/collatz_trajetorias.png" alt="Trajetórias de Collatz em escala logarítmica para n igual a 27, 97, 871, 6171 e 77031"><figcaption>Trajetórias escolhidas: o valor sobe ordens de grandeza antes de cair a 1. O caso clássico n = 27 leva 111 passos e atinge 9.232.</figcaption></figure>
+<figure><img src="img/collatz_tempo_parada.png" alt="Dispersão do número de passos de Collatz até 1 para n de 1 a 100 mil, colorida pela altura máxima"><figcaption>Tempo de parada para n de 1 a 100.000, calculado por força bruta declarada. O recordista nesse limite é n = 77.031, com 350 passos e máximo de 21.933.016. Nenhum limite finito prova a conjectura.</figcaption></figure>
+<h2>O tema, em resumo</h2>
+<p>A regra é elementar: dado um inteiro positivo, se ele é par, divida por 2; se é ímpar, multiplique por 3 e some 1. Repita. A conjectura de Collatz afirma que, partindo de qualquer inteiro positivo, a sequência sempre chega ao ciclo 4 → 2 → 1. É fácil de enunciar, fácil de testar para milhões de casos com poucas linhas de código — e continua sem prova. É exatamente o perfil dos outros temas desta seção: simulação primeiro, gráfico bonito, e a pergunta honesta sobre o que a evidência numérica mostra e o que ela não prova.</p>
+<h2>O que as figuras mostram</h2>
+<ul>
+<li><strong>A regra e um exemplo à mão:</strong> a trajetória de um número pequeno, passo a passo, até o ciclo 4 → 2 → 1.</li>
+<li><strong>Trajetórias que sobem antes de cair:</strong> gráfico das trajetórias de alguns valores iniciais escolhidos, em escala logarítmica no eixo vertical, para ver a excursão antes da queda.</li>
+<li><strong>Tempo de parada:</strong> para cada <em>n</em> de 1 a 100.000, quantos passos até chegar a 1; a dispersão <em>n</em> × passos acima, colorida pela altura máxima.</li>
+<li><strong>Altura máxima:</strong> o maior valor atingido na trajetória de cada <em>n</em>, e a relação (fraca) entre altura e tempo de parada.</li>
+<li><strong>O que a simulação não prova:</strong> nenhum limite finito prova a conjectura; a página fecha declarando o alcance do teste e o estado aberto do problema.</li>
+</ul>
+<p><a href="index.html">Voltar às curiosidades matemáticas</a></p>
+</main>
+<footer>Rafael de Jesus Silva Monteiro · Ferramentas abertas e notas técnicas. Conteúdo informativo; não substitui o juízo nem a responsabilidade técnica do profissional.</footer>
+</body></html>

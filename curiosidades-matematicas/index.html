@@ -1,0 +1,46 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Curiosidades matemáticas — Rafael Monteiro</title>
+<meta name="description" content="Fractais de Julia e Mandelbrot, probabilidade geométrica e Collatz, a partir dos notebooks de Rafael Monteiro no repositório Matematica.">
+<style>
+:root{color-scheme:light dark;--fg:#17202a;--muted:#5b6b7a;--line:#d8e0e7;--accent:#14532d;--bg:#fff;--card:#f6f8f7}
+@media(prefers-color-scheme:dark){:root{--fg:#e8edf0;--muted:#a7b4be;--line:#34424d;--accent:#7fd6a4;--bg:#11181d;--card:#18222a}}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--fg);background:var(--bg);line-height:1.65}
+header,main,footer{max-width:880px;margin:auto;padding:24px}header{border-bottom:1px solid var(--line)}
+nav{display:flex;gap:16px;flex-wrap:wrap}nav a{color:var(--accent);text-decoration:none;font-weight:600}
+h1{font-size:2rem;line-height:1.2;margin:.4em 0}h2{margin-top:1.8em}.muted{color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin:14px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+a{color:var(--accent)}footer{border-top:1px solid var(--line);color:var(--muted);font-size:.92rem}
+figure{margin:18px 0}figure img{width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
+figcaption{color:var(--muted);font-size:.92rem;margin-top:6px}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.95em}
+</style></head><body>
+<header><nav><a href="../index.html">Início</a><a href="../ferramentas.html">Ferramentas</a><a href="../painel-fundamentalista/">Painel fundamentalista</a><a href="../notas/index.html">Notas técnicas</a><a href="index.html">Curiosidades matemáticas</a><a href="../leituras.html">Leituras recomendadas</a><a href="../sobre.html">Sobre e contato</a></nav></header>
+<main>
+<h1>Curiosidades matemáticas</h1>
+<p class="muted">Problemas bonitos resolvidos com código: simulação primeiro, conta analítica depois, e o gráfico para ver o que a fórmula esconde.</p>
+<p>Esta seção nasce dos notebooks de <strong>Rafael de Jesus Silva Monteiro</strong> no repositório <a href="https://github.com/rafaeldjsm/Matematica">Matematica</a>, no GitHub. Cada página credita o notebook original, linka para ele e declara o que foi refeito na preparação das figuras (vetorização, resolução, escala de cor), sem mudar a matemática do original.</p>
+<div class="grid">
+<section class="card"><h2><a href="fractais-julia.html">Fractais: conjuntos de Julia</a></h2>
+<p>Fixado um número complexo <em>c</em>, cada ponto do plano vira semente da iteração <em>z ← z² + c</em>. A cor registra quantas iterações o ponto sobrevive antes de escapar. Seis valores de <em>c</em>, seis paisagens.</p>
+<p class="muted">Notebook original: <a href="https://github.com/rafaeldjsm/Matematica/blob/main/fract_julia.ipynb">fract_julia.ipynb</a></p></section>
+<section class="card"><h2><a href="mandelbrot.html">O conjunto de Mandelbrot</a></h2>
+<p>Agora quem varia é o <em>c</em>, e a semente é sempre <em>z₀ = 0</em>. O mapa dos <em>c</em> que não escapam é o conjunto de Mandelbrot — e o notebook ainda testa a variante cúbica <em>z ← z³ + c</em>.</p>
+<p class="muted">Notebook original: <a href="https://github.com/rafaeldjsm/Matematica/blob/main/fract_julia.ipynb">fract_julia.ipynb</a> (mesmo notebook, células finais)</p></section>
+<section class="card"><h2><a href="segmento-aleatorio-quadrado.html">Um segmento aleatório no quadrado</a></h2>
+<p>Dois pontos sorteados uniformemente num quadrado de lado 1: qual o comprimento médio do segmento entre eles? Simulação, distribuição triangular e a constante de Robbins: aproximadamente 0,5214.</p>
+<p class="muted">Notebook original: <a href="https://github.com/rafaeldjsm/Matematica/blob/main/Seg_lin_proba.ipynb">Seg_lin_proba.ipynb</a></p></section>
+<section class="card"><h2><a href="collatz.html">Collatz</a></h2>
+<p>Se é par, divida por 2; se é ímpar, multiplique por 3 e some 1. Trajetórias que sobem ordens de grandeza antes de cair a 1, tempo de parada até 100 mil, e o que a simulação não prova.</p>
+<p class="muted">Figuras novas, geradas em 22/12/2026; sem notebook original localizado, lacuna declarada na página.</p></section>
+</div>
+<figure>
+<img src="img/mandelbrot_z2.png" alt="Conjunto de Mandelbrot colorido pelo tempo de escape da iteração z ao quadrado mais c">
+<figcaption>O conjunto de Mandelbrot, refeito a partir do código do notebook <code>fract_julia.ipynb</code>. Detalhes e declaração do que mudou na <a href="mandelbrot.html">página do tema</a>.</figcaption>
+</figure>
+<section class="card"><h2>Como as figuras foram refeitas</h2>
+<p>As recorrências, os valores de <em>c</em>, as janelas do plano e o mapa de cores (<code>twilight_shifted</code>) são os dos notebooks. O que mudou na preparação desta seção, em 22/12/2026: contagem de escape vetorizada com numpy, resolução maior, eixo imaginário crescendo para cima (<code>origin="lower"</code>; o <code>imshow</code> padrão do notebook inverte o eixo), cor mapeada pela raiz quadrada da contagem para revelar a fronteira, e semente fixa na simulação do segmento. O script que gera todas as figuras, com a declaração completa, é o <a href="gerar_graficos.py">gerar_graficos.py</a> desta pasta.</p></section>
+</main>
+<footer>Rafael de Jesus Silva Monteiro · Ferramentas abertas e notas técnicas. Conteúdo informativo; não substitui o juízo nem a responsabilidade técnica do profissional.</footer>
+</body></html>

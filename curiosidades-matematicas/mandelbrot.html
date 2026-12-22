@@ -1,0 +1,40 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>O conjunto de Mandelbrot — Rafael Monteiro</title>
+<meta name="description" content="Conjunto de Mandelbrot z ao quadrado mais c e variante cúbica, refeitos a partir do notebook fract_julia.ipynb de Rafael Monteiro.">
+<style>
+:root{color-scheme:light dark;--fg:#17202a;--muted:#5b6b7a;--line:#d8e0e7;--accent:#14532d;--bg:#fff;--card:#f6f8f7}
+@media(prefers-color-scheme:dark){:root{--fg:#e8edf0;--muted:#a7b4be;--line:#34424d;--accent:#7fd6a4;--bg:#11181d;--card:#18222a}}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--fg);background:var(--bg);line-height:1.65}
+header,main,footer{max-width:880px;margin:auto;padding:24px}header{border-bottom:1px solid var(--line)}
+nav{display:flex;gap:16px;flex-wrap:wrap}nav a{color:var(--accent);text-decoration:none;font-weight:600}
+h1{font-size:2rem;line-height:1.2;margin:.4em 0}h2{margin-top:1.8em}.muted{color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin:14px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+a{color:var(--accent)}footer{border-top:1px solid var(--line);color:var(--muted);font-size:.92rem}
+figure{margin:18px 0}figure img{width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
+figcaption{color:var(--muted);font-size:.92rem;margin-top:6px}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.95em}
+</style></head><body>
+<header><nav><a href="../index.html">Início</a><a href="../ferramentas.html">Ferramentas</a><a href="../painel-fundamentalista/">Painel fundamentalista</a><a href="../notas/index.html">Notas técnicas</a><a href="index.html">Curiosidades matemáticas</a><a href="../leituras.html">Leituras recomendadas</a><a href="../sobre.html">Sobre e contato</a></nav></header>
+<main>
+<h1>O conjunto de Mandelbrot</h1>
+<p class="muted">Trabalho original de Rafael de Jesus Silva Monteiro nas células finais do notebook <a href="https://github.com/rafaeldjsm/Matematica/blob/main/fract_julia.ipynb">fract_julia.ipynb</a>, do repositório <a href="https://github.com/rafaeldjsm/Matematica">Matematica</a>.</p>
+<p>Nos <a href="fractais-julia.html">conjuntos de Julia</a>, o <em>c</em> é fixo e quem varia é o ponto inicial. O Mandelbrot inverte os papéis: a semente é sempre <em>z₀ = 0</em> e quem varia é o <em>c</em>. Para cada <em>c</em> do plano, itera-se <strong><em>z ← z² + c</em></strong> e conta-se quantas iterações a órbita sobrevive com <em>|z| ≤ 2</em>, até o teto de 200 — é a função <code>is_stable</code> do notebook. Os <em>c</em> que nunca escapam formam o conjunto de Mandelbrot, a região escura no centro da figura; em volta, a cor marca o tempo de escape, e é na fronteira que mora o detalhe infinito.</p>
+<p>Os dois temas são o mesmo objeto visto de dois ângulos: um <em>c</em> dentro do Mandelbrot corresponde a um conjunto de Julia conexo (uma peça só); fora dele, o Julia se desfaz em poeira de pontos. O mapa de Mandelbrot é, nesse sentido, o índice de todos os Julias quadráticos.</p>
+<figure>
+<img src="img/mandelbrot_z2.png" alt="Conjunto de Mandelbrot, região escura em forma de cardioide com bulbos, cercada por halos roxos e azuis de tempo de escape">
+<figcaption>Conjunto de Mandelbrot, <em>z ← z² + c</em>, janela do notebook: Re em [−2; 2], Im em [−1,5; 1,5].</figcaption>
+</figure>
+<h2>E se o expoente for 3?</h2>
+<p>A última célula do notebook troca a regra para <strong><em>z ← z³ + c</em></strong> (funções <code>is_stable3</code> e <code>Mandelbrotfrac3</code>), mantendo semente, limiar e teto. A simetria muda: a figura ganha um eixo a mais de simetria e os bulbos se reorganizam, mas a fronteira continua fractal.</p>
+<figure>
+<img src="img/mandelbrot_z3.png" alt="Variante cúbica do conjunto de Mandelbrot, z ao cubo mais c, com simetria vertical reforçada">
+<figcaption>Variante cúbica, <em>z ← z³ + c</em>, mesma janela e mesmo critério de escape do caso quadrático.</figcaption>
+</figure>
+<section class="card"><h2>Crédito e o que foi refeito</h2>
+<p>A recorrência, a semente <em>z₀ = 0</em>, o limiar <em>|z| ≤ 2</em>, o teto de 200 iterações, a janela e o mapa de cores <code>twilight_shifted</code> são do notebook original de Rafael. As figuras foram regeradas em 22/12/2026 pelo script <a href="gerar_graficos.py">gerar_graficos.py</a>, com mudanças declaradas: contagem vetorizada com numpy em vez de <code>np.vectorize</code> sobre grade 1000×1000 (mesma contagem, resolução 1600×1200); <code>origin="lower"</code> para o eixo imaginário crescer para cima; e cor mapeada pela raiz quadrada da contagem — na escala linear do notebook, quase todo o exterior escapa em menos de 10 iterações e a figura fica quase toda escura, escondendo a fronteira. A contagem em si não muda; muda só a escala de cor.</p>
+<p><a href="https://github.com/rafaeldjsm/Matematica/blob/main/fract_julia.ipynb">Notebook original no GitHub: fract_julia.ipynb</a> · <a href="index.html">Voltar às curiosidades matemáticas</a></p></section>
+</main>
+<footer>Rafael de Jesus Silva Monteiro · Ferramentas abertas e notas técnicas. Conteúdo informativo; não substitui o juízo nem a responsabilidade técnica do profissional.</footer>
+</body></html>
