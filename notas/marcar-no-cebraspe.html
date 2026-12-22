@@ -11,7 +11,7 @@ nav{display:flex;gap:16px;flex-wrap:wrap}nav a{color:var(--accent);text-decorati
 h1{font-size:2rem;line-height:1.2;margin:.4em 0}h2{margin-top:1.8em}.muted{color:var(--muted)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin:14px 0}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
-a{color:var(--accent)}table{border-collapse:collapse;width:100%;margin:14px 0}th,td{border:1px solid var(--line);padding:8px 10px;text-align:right}th:first-child,td:first-child{text-align:left}.bar{height:14px;background:var(--accent);border-radius:4px;min-width:2px}footer{border-top:1px solid var(--line);color:var(--muted);font-size:.92rem}
+a{color:var(--accent)}table{border-collapse:collapse;width:100%;margin:14px 0}th,td{border:1px solid var(--line);padding:8px 10px;text-align:right}th:first-child,td:first-child{text-align:left}.bar{height:14px;background:var(--accent);border-radius:4px;min-width:2px}figure{margin:18px 0}figure img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:12px;background:#fff}figcaption{color:var(--muted);font-size:.92rem;margin-top:8px}.letra-grande{font-size:1.35em;font-weight:700}footer{border-top:1px solid var(--line);color:var(--muted);font-size:.92rem}
 </style></head><body>
 <header><nav><a href="../index.html">Início</a><a href="../ferramentas.html">Ferramentas</a><a href="../painel-fundamentalista/">Painel fundamentalista</a><a href="../notas/index.html">Notas técnicas</a><a href="../curiosidades-matematicas/">Curiosidades matemáticas</a><a href="../leituras.html">Leituras recomendadas</a><a href="../sobre.html">Sobre e contato</a></nav></header>
 <main>
@@ -34,10 +34,22 @@ a{color:var(--accent)}table{border-collapse:collapse;width:100%;margin:14px 0}th
 <tr><td>80%</td><td>+0,60</td><td>+12,0</td><td>99,7%</td><td><div class="bar" style="width:100%"></div></td></tr>
 </table>
 <p class="muted">Distribuição binomial exata para 20 itens incertos, código de simulação no repositório Matematica.</p>
+<h2>Simulando a prova inteira</h2>
+<p>Uma coisa é a esperança de um item isolado. Outra é a distribuição da nota quando você marca a prova toda. Para enxergar isso, simulei uma prova ilustrativa de 120 itens, todos marcados, com probabilidades de acerto variadas: 60 itens a 90%, 30 a 75%, 20 a 65% e 10 a 55%. Sorteei 100 mil provas por Monte Carlo e montei o histograma das notas líquidas. Por cima, a distribuição teórica exata, que com probabilidades diferentes por item é a de Poisson-binomial, calculada por convolução.</p>
+<figure>
+<img src="img/histograma_simulacao_cebraspe.png" alt="Histograma de 100 mil provas Cebraspe simuladas com a distribuição teórica exata sobreposta, média de 70 pontos e corte ilustrativo de 60">
+<figcaption>Simulação ilustrativa, não resultado de prova real: 100 mil provas sorteadas de 120 itens marcados, com probabilidades de acerto de 55% a 90%. As barras são as frequências simuladas; a linha, a distribuição teórica exata. Notebook com o código no repositório Matematica, pasta marcar-no-cebraspe.</figcaption>
+</figure>
+<p>A média teórica é 70 pontos e o desvio-padrão, cerca de 8,5. A simulação reproduz os dois: média de 70,01 e desvio de 8,48. Contra um corte ilustrativo de 60 pontos, a probabilidade teórica de passar é de 90,0%, e a simulada, 90,2%. A diferença é ruído de amostragem.</p>
+<p>O ponto que interessa: mesmo marcando tudo acima de 50%, a nota oscila bastante em torno da média. É essa oscilação que faz a distância até o corte importar tanto quanto a esperança. A esperança diz para onde a nota tende; o desvio diz o quanto ela pode fugir disso numa prova só.</p>
 <h2>O corte muda a utilidade</h2>
 <p>Aprovação não é linear na nota, é uma função degrau no corte. Por isso a variância também decide. Quem está abaixo do corte deve arriscar mais: mesmo o chute puro cria chance de atravessar que o branco não cria. Quem está acima com folga deve proteger: marcar item de 55% pode derrubar uma nota que já passava. Perto do corte, a pergunta certa é se marcar aumenta a probabilidade de passar, não só a esperança. Mínimos por bloco entram na mesma conta.</p>
 <h2>Calibre a confiança, com registro</h2>
 <p>Tudo depende da sua probabilidade real quando você diz "tenho 70% de certeza", e quase todo mundo é confiante demais. O antídoto é registro: em simulados, anote a confiança antes do gabarito e, depois de algumas centenas de itens, compare o dito com o acertado. Confiança calibrada é o que transforma a fórmula em estratégia.</p>
+<h2>Meu bizu na hora da prova</h2>
+<p>Quando tenho um bom nível de certeza, marco logo o item que acho correto e sigo em frente, sem gastar tempo com o que já está resolvido.</p>
+<p>Quando bate a dúvida, eu não deixo aquilo solto na cabeça. Escrevo um <span class="letra-grande">C</span><small>e</small>, um C grande com um e pequeno ao lado, quando estou pendendo para certo. E escrevo um <span class="letra-grande">E</span><small>c</small>, um E grande com um c pequeno, quando estou pendendo para errado.</p>
+<p>A letra grande é para onde a balança está pesando. A pequena é a dúvida que continua ali. Assim, quando volto no item, não começo do zero: já sei para que lado eu estava inclinado e consigo decidir com mais calma, lembrando da esperança matemática. Se a inclinação passa de 50%, deixar em branco é jogar ponto fora.</p>
 <div class="card">Não marque por medo nem deixe em branco por medo. Marque com probabilidade calibrada acima de 50%, ajuste o risco pela distância do corte e trate o chute puro como esperança zero com variância alta.</div>
 <p class="muted">Método, não recomendação pessoal de prova. Cada edital tem pesos, mínimos e cortes próprios; confira o seu antes de decidir.</p>
 <p><a href="index.html">Voltar às notas técnicas</a></p>
