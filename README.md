@@ -23,7 +23,7 @@ Código-fonte do site [rafaeldjsm.github.io](https://rafaeldjsm.github.io/), HTM
 | `sobre.html` | Sobre e contato |
 | `.nojekyll` | Desliga o Jekyll: arquivos servidos como estão |
 
-As ferramentas RegLin e Engenharia de Orçamento moram em repositórios próprios ([reglin-avaliacao](https://github.com/rafaeldjsm/reglin-avaliacao) e [engenharia-de-orcamento](https://github.com/rafaeldjsm/engenharia-de-orcamento)) e são servidas em `rafaeldjsm.github.io/reglin-avaliacao/` e `rafaeldjsm.github.io/engenharia-de-orcamento/`.
+As ferramentas RegLin e Engenharia de Orçamento moram em repositórios próprios ([avaliacao-de-imoveis](https://github.com/rafaeldjsm/avaliacao-de-imoveis) e [engenharia-de-orcamento](https://github.com/rafaeldjsm/engenharia-de-orcamento)) e são servidas em `rafaeldjsm.github.io/avaliacao-de-imoveis/` e `rafaeldjsm.github.io/engenharia-de-orcamento/`.
 
 ## Como publicar
 
