@@ -3,11 +3,10 @@
 Gera as figuras de Collatz da seção "Curiosidades matemáticas" (rascunho).
 
 Origem e limite de autoria (22/12/2026):
-- Rafael lembrava de um trabalho sobre Collatz, mas o que foi localizado
+- Havia a lembrança de um trabalho sobre Collatz, mas o que foi localizado
   foi apenas `Data_Science/Turtle/3n1_turtle.py`, contando iterações de
   3n+1 para n de 1 a 49, sem gráfico salvo e fora do repo Matematica.
-- Estas figuras são NOVAS, geradas a partir da regra clássica, para ele
-  aprovar, ajustar ou descartar. Não são reprodução de notebook dele.
+- Estas figuras são NOVAS, geradas a partir da regra clássica, para aprovação, ajuste ou descarte. Não são reprodução de notebook original.
 - Regra: par -> n/2; ímpar -> 3n+1; parar ao chegar a 1.
   "Passos" = número de aplicações da regra até chegar a 1.
   Exemplo de conferência: n=27 leva 111 passos e atinge máximo 9.232.

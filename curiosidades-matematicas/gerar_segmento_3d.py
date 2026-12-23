@@ -2,7 +2,7 @@
 """
 Gera as superfícies 3D da página "Um segmento aleatório no quadrado".
 
-Origem: notebook Seg_lin_proba.ipynb, de Rafael de Jesus Silva Monteiro
+Origem: notebook Seg_lin_proba.ipynb
 (repositório Matematica). Lá, depois de reduzir a integral quádrupla à
 integral dupla
 

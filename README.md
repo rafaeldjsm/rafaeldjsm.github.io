@@ -1,6 +1,6 @@
 # rafaeldjsm.github.io — site pessoal
 
-Site pessoal de Rafael Monteiro no GitHub Pages: avaliação de imóveis, painel fundamentalista, notas técnicas e curiosidades matemáticas.
+Site pessoal no GitHub Pages: avaliação de imóveis, painel fundamentalista, notas técnicas e curiosidades matemáticas.
 
 ## O que é
 

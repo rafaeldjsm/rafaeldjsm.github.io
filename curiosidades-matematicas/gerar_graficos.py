@@ -2,7 +2,7 @@
 """
 Gera os gráficos PNG da seção "Curiosidades matemáticas" do site nichado.
 
-Origem (trabalho original de Rafael de Jesus Silva Monteiro):
+Origem (trabalho original):
 - fract_julia.ipynb  (conjuntos de Julia e de Mandelbrot z^2 + c e z^3 + c)
 - Seg_lin_proba.ipynb (comprimento médio de segmento aleatório no quadrado
   de lado 1; constante de Robbins)
