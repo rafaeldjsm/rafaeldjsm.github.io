@@ -1,0 +1,47 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A tabela Ross-Heidecke que circula tem a coluna B errada — Rafael Monteiro</title>
+<meta name="description" content="Depreciação física Ross-Heidecke no método evolutivo: o erro da coluna B nas tabelas que circulam, a conta pela fórmula e um exemplo completo.">
+<style>
+:root{color-scheme:light dark;--fg:#17202a;--muted:#5b6b7a;--line:#d8e0e7;--accent:#14532d;--bg:#fff;--card:#f6f8f7}
+@media(prefers-color-scheme:dark){:root{--fg:#e8edf0;--muted:#a7b4be;--line:#34424d;--accent:#7fd6a4;--bg:#11181d;--card:#18222a}}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--fg);background:var(--bg);line-height:1.65}
+header,main,footer{max-width:880px;margin:auto;padding:24px}header{border-bottom:1px solid var(--line)}
+nav{display:flex;gap:16px;flex-wrap:wrap}nav a{color:var(--accent);text-decoration:none;font-weight:600}
+h1{font-size:2rem;line-height:1.2;margin:.4em 0}h2{margin-top:1.8em}.muted{color:var(--muted)}
+a{color:var(--accent)}footer{border-top:1px solid var(--line);color:var(--muted);font-size:.92rem}
+header{max-width:none;margin:0;padding:30px 0;background-image:linear-gradient(rgba(255,255,255,.84),rgba(255,255,255,.90)),url("../img/fundo-cabecalho.webp");background-size:cover;background-position:center}
+header nav{max-width:880px;margin:auto;padding:0 24px}
+@media(prefers-color-scheme:dark){header{background-image:linear-gradient(rgba(17,24,29,.87),rgba(17,24,29,.92)),url("../img/fundo-cabecalho.webp")}}
+@media(max-width:640px){header{padding:22px 0;background-position:center}}
+</style></head><body>
+<header><nav><a href="../index.html">Início</a><a href="../ferramentas.html">Ferramentas</a><a href="../painel-fundamentalista/">Painel fundamentalista</a><a href="../notas/index.html">Notas técnicas</a><a href="../curiosidades-matematicas/">Curiosidades matemáticas</a><a href="../leituras.html">Leituras recomendadas</a><a href="../sobre.html">Sobre e contato</a></nav></header>
+<main>
+<h1>A tabela Ross-Heidecke que circula tem a coluna B errada</h1>
+<p>Quem avalia pelo método evolutivo conhece a cena: custo de reprodução pela área e pelo CUB, depreciação física pela tabela de Ross-Heidecke, valor residual preservado, e o custo de reedição sai da multiplicação. A tabela de dupla entrada, percentual de idade contra estado de conservação, é copiada de laudo em laudo, de planilha em planilha, quase nunca conferida.</p>
+<p>Um post do Oficial de Justiça Avaliador chamou minha atenção para isso: as tabelas que circulam na internet têm erro na classe B, entre novo e regular. Fui conferir a conta, porque nos meus notebooks eu calculo pela fórmula, e a diferença é instrutiva.</p>
+<h2>A conta, sem tabela</h2>
+<p>Ross trata só da idade. Com xp sendo a idade aparente dividida pela vida útil referencial, o coeficiente é a média entre a reta e a parábola de Kuentzle:</p>
+<p>kr = xp(xp + 1)/2</p>
+<p>Heidecke trata só do estado de conservação, numa escala de nove estados. Nova vale 0,00%; entre nova e regular, 0,32%; regular, 2,52%; e assim por diante, até sem valor, 100%. O coeficiente combinado é:</p>
+<p>krh = kr + (1 − kr)·kh</p>
+<p>Ele incide sobre a parcela depreciável. Com valor residual vr, a fração que resta do custo de reprodução é vr + (1 − vr)(1 − krh). É essa fração, multiplicada pelo custo de reprodução, que dá o custo de reedição da benfeitoria. Somando o terreno, com o fator de comercialização quando cabível, fecha o método evolutivo.</p>
+<p>Repare no sinal, que é onde muita planilha se confunde: krh é a perda, um número positivo que se subtrai. Quem trabalha com coeficiente de depreciação escreve kd = −krh, negativo, e o fator multiplicador é 1 + kd. As duas escritas dizem a mesma coisa; misturar as duas na mesma planilha é que produz erro.</p>
+<h2>Onde está o erro da coluna B</h2>
+<p>Na escala de Heidecke, a classe B vale 0,32%. Nas tabelas que circulam, a coluna B foi calculada com 0,032%, dez vezes menor. É um zero a mais depois da vírgula, o tipo de erro que sobrevive porque ninguém refaz a conta de uma tabela pronta.</p>
+<p>Confira com dois pontos. A 2% da vida útil, kr = 1,02%. O valor correto da classe B é 1,02% + 0,9898 × 0,32% = 1,34%. A tabela com erro traz 1,05%, que é o que sai usando 0,032%. A 10% da vida útil, o correto é 5,80%; a tabela traz 5,53%.</p>
+<p>A diferença máxima é de 0,29 ponto percentual, no início da vida útil, e diminui com a idade. Sobre um custo de reprodução de R$ 1 milhão, são cerca de R$ 2,9 mil de depreciação a menos, ou seja, benfeitoria superavaliada nesse valor, antes do residual. Não é o erro que derruba um laudo sozinho. O problema é outro: se a coluna B passou anos sendo copiada sem conferência, o que mais na planilha foi copiado sem conferência?</p>
+<h2>Conferi os meus notebooks</h2>
+<p>Nos meus notebooks de avaliação, a escala entra como lista de frações: 0, 0,0032, 0,0252, 0,0809 e assim por diante. O 0,0032 é 0,32%, o valor certo. A tabela que o notebook gera por fórmula, portanto, não tem o erro da coluna B. O módulo Python que organizei a partir dele também não.</p>
+<p>Isso não foi mérito de conferência, foi sorte de método: quem calcula pela fórmula não herda o erro da tabela. Quem cola a tabela pronta herda, e nem sabe.</p>
+<h2>Um exemplo completo</h2>
+<p>Galpão padrão econômico, idade referencial de 60 anos e valor residual de 20%, idade aparente de 30 anos, estado de conservação necessitando de reparos simples, kh = 18,10%. Área equivalente de 2.575 m², CUB de R$ 1.101,36 e BDI de 18,35%.</p>
+<p>O percentual de idade é 50%, kr = 37,50% e krh = 37,50% + 0,625 × 18,10% = 48,81%, sobre a parcela depreciável. A fração restante, já preservando o residual, é 0,20 + 0,80 × (1 − 0,4881) = 60,95%. O custo de reprodução é R$ 3.356.408,37 e o custo de reedição, R$ 2.045.730,90.</p>
+<p>É o exemplo que uso para testar a ferramenta que acompanha esta nota. Ela calcula pela fórmula, mostra a curva de depreciação dos oito estados, gera a tabela na hora, com a coluna B certa, e roda no navegador, sem enviar nada para servidor nenhum.</p>
+<h2>O que fica</h2>
+<p>Tabela pronta é instrumento auxiliar, não fonte. A fonte é a fórmula, a escala de Heidecke e a idade referencial com o residual do padrão construtivo. Idade aparente e estado de conservação são juízo de vistoria, e é esse juízo, fundamentado no laudo, que merece o tempo do avaliador, não a transcrição de uma tabela que ninguém conferiu.</p>
+<p>Referências: post do Oficial de Justiça Avaliador sobre o erro da tabela, <a href="https://oficialavaliador.com.br/erros/tabrherro/">https://oficialavaliador.com.br/erros/tabrherro/</a>; escala de Heidecke e idades referenciais como nos meus notebooks de avaliação, hoje no repositório avaliacao-de-imoveis.</p>
+<p><a href="index.html">Voltar às notas técnicas</a></p>
+</main>
+<footer>Rafael de Jesus Silva Monteiro · Ferramentas abertas e notas técnicas. Conteúdo informativo; não substitui o juízo nem a responsabilidade do avaliador.</footer>
+</body></html>
