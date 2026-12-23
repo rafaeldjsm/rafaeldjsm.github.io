@@ -17,6 +17,11 @@ figcaption{color:var(--muted);font-size:.92rem;margin-top:6px}
 code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.95em}
 .math{overflow-x:auto;padding:10px 4px;text-align:center}
 .math math{font-size:1.12rem}
+/* Fundo do cabeçalho aprovado: imagem discreta sob véu claro/escuro. */
+header{max-width:none;margin:0;padding:30px 0;background-image:linear-gradient(rgba(255,255,255,.84),rgba(255,255,255,.90)),url("../img/fundo-cabecalho.webp");background-size:cover;background-position:center}
+header nav{max-width:880px;margin:auto;padding:0 24px}
+@media(prefers-color-scheme:dark){header{background-image:linear-gradient(rgba(17,24,29,.87),rgba(17,24,29,.92)),url("../img/fundo-cabecalho.webp")}}
+@media(max-width:640px){header{padding:22px 0;background-position:center}}
 </style></head><body>
 <header><nav><a href="../index.html">Início</a><a href="../ferramentas.html">Ferramentas</a><a href="../painel-fundamentalista/">Painel fundamentalista</a><a href="../notas/index.html">Notas técnicas</a><a href="index.html">Curiosidades matemáticas</a><a href="../leituras.html">Leituras recomendadas</a><a href="../sobre.html">Sobre e contato</a></nav></header>
 <main>
