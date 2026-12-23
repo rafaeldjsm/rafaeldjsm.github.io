@@ -10,8 +10,8 @@ Código-fonte do site [rafaeldjsm.github.io](https://rafaeldjsm.github.io/), HTM
 
 | Arquivo | Página |
 |---|---|
-| `index.html` | Início: quem é, pilares, destaques (RegLin, painel, curiosidades) |
-| `ferramentas.html` | Ferramentas: RegLin web, painel fundamentalista |
+| `index.html` | Início: quem é, pilares, destaques (RegLin, painel, Engenharia de Orçamento, curiosidades) |
+| `ferramentas.html` | Ferramentas: RegLin web, Engenharia de Orçamento, painel fundamentalista |
 | `painel-fundamentalista/index.html` | Tabela de 70 empresas do corte de abril/2026, ordenável, com busca e filtro por setor |
 | `notas/index.html` | Notas técnicas |
 | `notas/press-em-avaliacao.html` | Por que não uso R² PRESS em avaliação de imóveis |
@@ -23,7 +23,7 @@ Código-fonte do site [rafaeldjsm.github.io](https://rafaeldjsm.github.io/), HTM
 | `sobre.html` | Sobre e contato |
 | `.nojekyll` | Desliga o Jekyll: arquivos servidos como estão |
 
-A ferramenta RegLin mora em repositório próprio ([reglin-avaliacao](https://github.com/rafaeldjsm/reglin-avaliacao)) e é servida em `rafaeldjsm.github.io/reglin-avaliacao/`.
+As ferramentas RegLin e Engenharia de Orçamento moram em repositórios próprios ([reglin-avaliacao](https://github.com/rafaeldjsm/reglin-avaliacao) e [engenharia-de-orcamento](https://github.com/rafaeldjsm/engenharia-de-orcamento)) e são servidas em `rafaeldjsm.github.io/reglin-avaliacao/` e `rafaeldjsm.github.io/engenharia-de-orcamento/`.
 
 ## Como publicar
 
