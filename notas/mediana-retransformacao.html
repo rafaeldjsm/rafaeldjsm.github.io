@@ -1,0 +1,34 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mediana, média e a retransformação na regressão — Rafael Monteiro</title>
+<meta name="description" content="Avaliação de imóveis por inferência estatística, orçamento de obras e métodos quantitativos.">
+<style>
+:root{color-scheme:light dark;--fg:#17202a;--muted:#5b6b7a;--line:#d8e0e7;--accent:#14532d;--bg:#fff;--card:#f6f8f7}
+@media(prefers-color-scheme:dark){:root{--fg:#e8edf0;--muted:#a7b4be;--line:#34424d;--accent:#7fd6a4;--bg:#11181d;--card:#18222a}}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--fg);background:var(--bg);line-height:1.65}
+header,main,footer{max-width:880px;margin:auto;padding:24px}header{border-bottom:1px solid var(--line)}
+nav{display:flex;gap:16px;flex-wrap:wrap}nav a{color:var(--accent);text-decoration:none;font-weight:600}
+h1{font-size:2rem;line-height:1.2;margin:.4em 0}h2{margin-top:1.8em}.muted{color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin:14px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+a{color:var(--accent)}footer{border-top:1px solid var(--line);color:var(--muted);font-size:.92rem}
+/* Fundo do cabeçalho aprovado: imagem discreta sob véu claro/escuro. */
+header{max-width:none;margin:0;padding:30px 0;background-image:linear-gradient(rgba(255,255,255,.84),rgba(255,255,255,.90)),url("../img/fundo-cabecalho.webp");background-size:cover;background-position:center}
+header nav{max-width:880px;margin:auto;padding:0 24px}
+@media(prefers-color-scheme:dark){header{background-image:linear-gradient(rgba(17,24,29,.87),rgba(17,24,29,.92)),url("../img/fundo-cabecalho.webp")}}
+@media(max-width:640px){header{padding:22px 0;background-position:center}}
+</style></head><body>
+<header><nav><a href="../index.html">Início</a><a href="../ferramentas.html">Ferramentas</a><a href="../painel-fundamentalista/">Painel fundamentalista</a><a href="../notas/index.html">Notas técnicas</a><a href="../curiosidades-matematicas/">Curiosidades matemáticas</a><a href="../leituras.html">Leituras recomendadas</a><a href="../sobre.html">Sobre e contato</a></nav></header>
+<main>
+<h1>Mediana, média e a retransformação na regressão</h1>
+<p>Quando a variável dependente entra transformada no modelo, por exemplo em ln(preço), o valor que volta pela retransformação direta não é a média condicional. Função monotônica preserva quantis, logo preserva a mediana, mas não preserva a média. Com ln(Y) e erro simétrico na escala do logaritmo, exp(ŷ) é a mediana condicional; a média seria exp(ŷ + σ²/2), sempre maior, e a moda, exp(ŷ − σ²), sempre menor. Vale para qualquer transformação monotônica da dependente, não só o logaritmo: raiz, inverso e quadrado também devolvem a mediana na volta direta.</p>
+<h2>Sem transformação, média e mediana coincidem</h2>
+<p>Na escala modelada, sob erro simétrico, que é o pressuposto de normalidade que a norma manda verificar, média, mediana e moda condicionais coincidem. Sem transformação da dependente, portanto, a estimativa é as três coisas ao mesmo tempo. A diferença só aparece na retransformação, porque exponenciar preserva a mediana e não a média. Na prática a distância costuma ser pequena: com desvio residual de 0,15 na escala do log, a média fica cerca de 1,1% acima da mediana; com 0,30, cerca de 4,6% acima. Declarar importa mais para a defesa do laudo do que para o valor, na maioria dos casos.</p>
+<h2>O que a norma diz, e o que ela não diz</h2>
+<p>A NBR 14653-2 fala em estimativa de tendência central de forma genérica, com a média apenas como exemplo, e manda apresentar a variável dependente no laudo na forma não transformada. A palavra mediana não aparece, e não há menção a logaritmo nem a correção de retransformação. Declarar qual estimador saiu é, portanto, transparência estatística e boa prática, não exigência literal da norma. Atribuir à norma o que ela não diz enfraquece o laudo em vez de fortalecê-lo.</p>
+<h2>Como fica na ferramenta</h2>
+<p>Na <a href="https://rafaeldjsm.github.io/avaliacao-de-imoveis/">RegLin</a>, o resultado, a análise para o laudo e o relatório declaram o estimador conforme o modelo em uso: com a dependente transformada, estimativa de tendência central correspondente à mediana condicional, obtida pela retransformação direta; sem transformação, a ressalva de que, sob resíduos simétricos, média e mediana coincidem. O número central não vai sozinho: vai com o intervalo de confiança de 80%, o campo de arbítrio e os diagnósticos.</p>
+<p><a href="index.html">Voltar às notas técnicas</a></p>
+</main>
+<footer>Rafael de Jesus Silva Monteiro · Ferramentas abertas e notas técnicas. Conteúdo informativo; não substitui o juízo nem a responsabilidade técnica do profissional.</footer>
+</body></html>
