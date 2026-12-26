@@ -12,6 +12,9 @@ h1{font-size:2rem;line-height:1.2;margin:.4em 0}h2{margin-top:1.8em}.muted{color
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin:14px 0}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
 a{color:var(--accent)}footer{border-top:1px solid var(--line);color:var(--muted);font-size:.92rem}
+figure{margin:22px 0}figcaption{color:var(--muted);font-size:.92rem;margin-top:8px}
+.chart{width:100%;height:auto;display:block}.chart text{fill:var(--fg);font-size:15px}.chart .grid{stroke:var(--line);stroke-width:1}.chart .axis{stroke:var(--muted);stroke-width:1.5}.chart .bar{fill:#2e7d4f}.chart .value{font-weight:700}
+table{border-collapse:collapse;width:100%;margin:10px 0}th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{width:30%;background:var(--card)}
 /* Fundo do cabeçalho aprovado: imagem discreta sob véu claro/escuro. */
 header{max-width:none;margin:0;padding:30px 0;background-image:linear-gradient(rgba(255,255,255,.84),rgba(255,255,255,.90)),url("../img/fundo-cabecalho.webp");background-size:cover;background-position:center}
 header nav{max-width:880px;margin:auto;padding:0 24px}
@@ -30,6 +33,28 @@ header nav{max-width:880px;margin:auto;padding:0 24px}
 <p>Testei compras de administradores nos dados VLMO da CVM de 2021 a 2026, com cluster definido como dois ou mais tipos de cargo comprando na mesma empresa e mês. O código é o <a href="https://github.com/rafaeldjsm/Quant/blob/main/laboratorio-backtests/insider_clusters.py"><code>insider_clusters.py</code></a>, no repositório Quant, e os números abaixo são a saída impressa por ele.</p>
 <p>Vale deixar claro como a data funciona, porque é aí que o teste brasileiro difere do americano. A tabela consolidada da CVM que o script lê, <code>vlmo_cia_aberta_con_&lt;ano&gt;.csv</code>, traz por linha a <code>Data_Referencia</code>, que é o mês das movimentações, o tipo de cargo e o tipo de movimentação. Ela não traz, nessa tabela, o dia em que cada companhia entregou o formulário. Como o prazo legal é entregar até 10 dias depois do fim do mês, o script assume a data pública como o dia 10 do mês seguinte ao mês de referência: compra feita em qualquer dia de março só é tratada como conhecida em 10 de abril. A entrada no teste é o primeiro pregão a partir dessa data assumida, e o retorno é medido dali para frente, em 21, 63 e 126 pregões, como excesso contra o BOVA11. Nenhum retorno anterior ao dia 10 entra na conta, que é exatamente a proteção contra usar informação que ainda não era pública. O preço dessa proteção é o atraso: se a companhia entregou antes do dia 10, o teste entra tarde e perde parte do movimento; se entregou depois, o teste entra cedo demais. Refinar para a data real de entrega, documento a documento, é o passo seguinte natural.</p>
 <p>O resultado corrige uma leitura apressada de que não há nada: há um resíduo fraco. Compra isolada não previu retorno, com excesso de 0,11% contra o BOVA11 em 21 pregões e de −0,48% em 63. Cluster rendeu excesso médio de 0,59% em 21 pregões e de 1,17% em 63, com mediana de 0,75% e 52% de eventos positivos, decaindo para 0,39% em 126 pregões.</p>
+<figure>
+<svg class="chart" viewBox="0 0 720 360" role="img" aria-labelledby="grafico-insider-titulo grafico-insider-desc">
+<title id="grafico-insider-titulo">Excesso médio de clusters de insider contra o BOVA11</title>
+<desc id="grafico-insider-desc">Barras com excesso médio bruto de 0,59% em 21 pregões, 1,17% em 63 pregões e 0,39% em 126 pregões, antes de custos.</desc>
+<line class="grid" x1="90" y1="121" x2="680" y2="121"/><line class="grid" x1="90" y1="211" x2="680" y2="211"/>
+<text x="82" y="126" text-anchor="end">1,0%</text><text x="82" y="216" text-anchor="end">0,5%</text><text x="82" y="305" text-anchor="end">0%</text>
+<rect class="bar" x="145" y="195" width="110" height="105" rx="4"/><rect class="bar" x="325" y="91" width="110" height="209" rx="4"/><rect class="bar" x="505" y="230" width="110" height="70" rx="4"/>
+<line class="axis" x1="90" y1="300" x2="680" y2="300"/>
+<text class="value" x="200" y="182" text-anchor="middle">0,59%</text><text class="value" x="380" y="78" text-anchor="middle">1,17%</text><text class="value" x="560" y="217" text-anchor="middle">0,39%</text>
+<text x="200" y="328" text-anchor="middle">21 pregões (n=459)</text><text x="380" y="328" text-anchor="middle">63 pregões (n=455)</text><text x="560" y="328" text-anchor="middle">126 pregões (n=437)</text>
+</svg>
+<figcaption>Excesso médio bruto dos clusters contra o BOVA11, por horizonte, antes de custos e imposto. Não é curva de capital nem retorno de carteira: cada evento entra com o mesmo peso na média, eventos sobrepostos contam separadamente e a mediana em 126 pregões já é −0,01%. Compra isolada, para comparar, fez 0,11% em 21 pregões e −0,48% em 63.</figcaption>
+</figure>
+<h3>Premissas do teste</h3>
+<table>
+<tr><th>Universo e janela</th><td>Compras à vista de administradores nos dados VLMO da CVM de 2021 a 2026, só empresas do universo do laboratório mapeadas por CNPJ e com série de preços. Preços diários ajustados do Yahoo Finance (yfinance, <code>auto_adjust</code>), de 2021-01-01 a 2026-04-16.</td></tr>
+<tr><th>Sinal</th><td>Cluster é mês-empresa com compras de dois ou mais tipos de cargo. Compra isolada é um único tipo de cargo. O agrupamento é por tipo de cargo, não por pessoa.</td></tr>
+<tr><th>Entrada e janela</th><td>Data pública assumida no dia 10 do mês seguinte ao mês de referência. Entrada no primeiro pregão a partir dessa data e medição nos 21, 63 ou 126 pregões seguintes. Não há ordem de venda simulada: o fim da janela é só o fim da medição.</td></tr>
+<tr><th>Benchmark e cálculo</th><td>Excesso diário da ação contra o BOVA11, somado ao longo da janela e depois tirada a média entre eventos. É excesso de evento em horizonte fixo, não CAGR nem retorno anualizado.</td></tr>
+<tr><th>Caixa</th><td>Não há caixa. Isto é estudo de evento, não simulação de carteira: nenhuma posição é dimensionada, nenhum rendimento de caixa entra na conta, nem os 10% ao ano ilustrativos usados em outros testes do laboratório. A comparação é contra estar investido no BOVA11, não contra ficar em caixa.</td></tr>
+<tr><th>Custos e imposto</th><td>Zero no teste: sem corretagem, spread, slippage nem imposto de renda. Os valores do gráfico são brutos. Como sensibilidade aritmética, um custo total de ida e volta de 0,20% reduziria o excesso de 63 pregões de 1,17% para cerca de 0,97%; um custo de 0,50% o reduziria para cerca de 0,67%, ainda antes de imposto.</td></tr>
+</table>
 <p>Isso é confirmação fraca, não estratégia mecânica isolada. O excesso médio de 1,17% em três meses, antes de custos e com pouco mais da metade dos eventos positivos, não sustenta girar carteira só por esse sinal. Dentro de uma seleção fundamentalista já feita, um cluster novo pode servir como critério de desempate entre candidatos próximos. Fora disso, é ruído com viés positivo pequeno.</p>
 <h2>Ressalvas do desenho</h2>
 <p>Três limites importam. Primeiro, como explicado acima, a data pública do teste foi assumida no prazo legal, dia 10 do mês seguinte ao mês de referência, e não lida entrega a entrega na CVM; refinar para a data real de cada documento pode mudar o resíduo para cima ou para baixo. Segundo, o cluster foi montado por tipo de cargo, não por pessoa, porque a base consolidada não identifica cada administrador do mesmo modo que o Form 4. Terceiro, excesso médio não é retorno de carteira: eventos se sobrepõem no tempo, e transformar evento em posição exige regra de entrada, saída, tamanho e custo.</p>
