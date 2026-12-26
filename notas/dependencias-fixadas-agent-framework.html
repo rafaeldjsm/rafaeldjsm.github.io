@@ -1,0 +1,42 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dependências fixadas: o caso agent-framework — Rafael Monteiro</title>
+<meta name="description" content="Avaliação de imóveis por inferência estatística, orçamento de obras e métodos quantitativos.">
+<style>
+:root{color-scheme:light dark;--fg:#17202a;--muted:#5b6b7a;--line:#d8e0e7;--accent:#14532d;--bg:#fff;--card:#f6f8f7}
+@media(prefers-color-scheme:dark){:root{--fg:#e8edf0;--muted:#a7b4be;--line:#34424d;--accent:#7fd6a4;--bg:#11181d;--card:#18222a}}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--fg);background:var(--bg);line-height:1.65}
+header,main,footer{max-width:880px;margin:auto;padding:24px}header{border-bottom:1px solid var(--line)}
+nav{display:flex;gap:16px;flex-wrap:wrap}nav a{color:var(--accent);text-decoration:none;font-weight:600}
+h1{font-size:2rem;line-height:1.2;margin:.4em 0}h2{margin-top:1.8em}.muted{color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin:14px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+a{color:var(--accent)}footer{border-top:1px solid var(--line);color:var(--muted);font-size:.92rem}
+/* Fundo do cabeçalho aprovado: imagem discreta sob véu claro/escuro. */
+header{max-width:none;margin:0;padding:30px 0;background-image:linear-gradient(rgba(255,255,255,.84),rgba(255,255,255,.90)),url("../img/fundo-cabecalho.webp");background-size:cover;background-position:center}
+header nav{max-width:880px;margin:auto;padding:0 24px}
+@media(prefers-color-scheme:dark){header{background-image:linear-gradient(rgba(17,24,29,.87),rgba(17,24,29,.92)),url("../img/fundo-cabecalho.webp")}}
+@media(max-width:640px){header{padding:22px 0;background-position:center}}
+</style></head><body>
+<header><nav><a href="../index.html">Início</a><a href="../ferramentas.html">Ferramentas</a><a href="../painel-fundamentalista/">Painel fundamentalista</a><a href="../notas/index.html">Notas técnicas</a><a href="../curiosidades-matematicas/">Curiosidades matemáticas</a><a href="../leituras.html">Leituras recomendadas</a><a href="../sobre.html">Sobre e contato</a></nav></header>
+<main>
+<h1>Dependências fixadas: o caso agent-framework</h1>
+<p>As versões 1.26.1 e 1.26.2 do pacote agent-framework foram publicadas no PyPI sem autorização da Microsoft em 17 de novembro de 2026. O código malicioso rodava a cada início do Python no ambiente, mesmo sem importar o pacote, com o objetivo de roubar credenciais.</p>
+<h2>Por que o nome não basta</h2>
+<p>O PyPI é um repositório aberto: quem tem permissão de publicação num pacote consegue subir uma versão nova, e a revisão é posterior. Se a conta ou o token de publicação for comprometido, a versão maliciosa entra com aparência legítima até alguém perceber e remover. Confiar só no nome do pacote é confiar em toda a cadeia de publicação dele.</p>
+<h2>Checklist prático</h2>
+<ul>
+<li>Fixar versões conhecidas das dependências, em vez de aceitar sempre a mais recente.</li>
+<li>Conferir o que mudou antes de atualizar, principalmente em pacote que entra por tutorial ou material de curso.</li>
+<li>Conferir as dependências declaradas do projeto e os comandos de instalação dos notebooks.</li>
+<li>Não usar as versões 1.26.1 e 1.26.2 do agent-framework.</li>
+<li>Quem instalou uma delas deve tratar as credenciais daquele ambiente como comprometidas e trocá-las.</li>
+</ul>
+<p>Fonte: <a href="https://devblogs.microsoft.com/agent-framework/microsoft-agent-framework-repository-update/">aviso da Microsoft de 25 de novembro de 2026</a>.</p>
+<p>A defesa prática é fixar versões conhecidas nas dependências e conferir antes de atualizar, não confiar só no nome do pacote.</p>
+<p><a href="index.html">Voltar às notas técnicas</a></p>
+</main>
+
+<footer>Rafael de Jesus Silva Monteiro · Ferramentas abertas e notas técnicas. Conteúdo informativo; não substitui o juízo nem a responsabilidade técnica do profissional. Contagem agregada de visitas, sem cookies.</footer>
+<script data-goatcounter="https://rafaeljsm.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>
