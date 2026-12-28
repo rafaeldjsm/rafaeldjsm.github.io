@@ -37,6 +37,11 @@ header nav{max-width:1280px;margin:auto;padding:0 20px}
 </div>
 <div class="wrap"><table id="tabela"><thead><tr id="cabecalho"></tr></thead><tbody id="corpo"></tbody></table></div>
 <p class="muted">Valores monetários em R$ bilhões. ROE, DY e margens em %. P/L negativo indica prejuízo no período. DY acima de 20% costuma refletir provento extraordinário no ano, não rendimento recorrente. AUAU3 sem DY na fonte.</p>
+<section>
+<h2>Atualização de 28/12/2026: repreço em 23/12/2026</h2>
+<p>A tabela acima continua sendo o corte de abril de 2026 (DFP 2025, preços do corte), sem alteração. Como acompanhamento, o painel foi repreçado aos fechamentos de 23/12/2026 (yfinance, 70 de 70 empresas; RAIZ55 dividida por 100 pelo fator de cotação), mantendo DFP 2025, número de ações, dívida líquida e o EV estimado dos dois modelos fixos: só o preço mudou, e desconto, rank e múltiplos de preço foram recalculados. Não é um corte novo nem uma seleção nova; o próximo corte continua sendo o de abril de 2027.</p>
+<p>No repreço, o top 10 do GB evoluído passa a ser: ALLD3 (desconto de 601,8%), RIAA3 (594,1%), LJQQ3 (497,7%), CASH3 (316,8%), HAPV3 (261,8%), FESA4 (254,4%), CSED3 (226,0%), POSI3 (134,2%), BRAV3 (123,9%) e VIVA3 (120,5%). Entram FESA4, BRAV3 e VIVA3; saem AUAU3, MGLU3 e TASA4, esta em 11º com 116,2%. A leitura é mecânica: quem caiu mais desde abril ficou mais barato contra o mesmo EV estimado, sem informação fundamental nova. Dados completos em <a href="painel_fundamentalista_2026-12-23.csv">painel_fundamentalista_2026-12-23.csv</a> (script <code>atualizacao_inventario_2026-12-28.py</code> no laboratório); o DY repreçado ajusta só o preço, sem proventos pagos desde abril.</p>
+</section>
 </main>
 <footer>
 <p><strong>Método.</strong> Painel montado de dados CVM (DFP) e preços yfinance, com auditoria preço × ações de 21/12/2026 corrigindo splits, grupamentos e units. Ranking pelo desconto percentual, (EV estimado − EV de mercado) / EV de mercado, do modelo Gradient Boosting que estima log(EV) evoluído; coluna do GB base para comparação. Corte de abril de 2026, DFP do ano-base 2025.</p>
