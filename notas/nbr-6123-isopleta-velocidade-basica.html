@@ -1,0 +1,62 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A isopleta é ponto de partida, não sentença — Rafael Monteiro</title>
+<meta name="description" content="NBR 6123:2023 manteve o mapa de isopletas. Por que a estação meteorológica próxima deve ser consultada, com protocolo, antes de fechar a velocidade básica do vento.">
+<style>
+:root{color-scheme:light dark;--fg:#17202a;--muted:#5b6b7a;--line:#d8e0e7;--accent:#14532d;--bg:#fff;--card:#f6f8f7}
+@media(prefers-color-scheme:dark){:root{--fg:#e8edf0;--muted:#a7b4be;--line:#34424d;--accent:#7fd6a4;--bg:#11181d;--card:#18222a}}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--fg);background:var(--bg);line-height:1.65}
+header,main,footer{max-width:880px;margin:auto;padding:24px}header{border-bottom:1px solid var(--line)}
+nav{display:flex;gap:16px;flex-wrap:wrap}nav a{color:var(--accent);text-decoration:none;font-weight:600}
+h1{font-size:2rem;line-height:1.2;margin:.4em 0}h2{margin-top:1.8em}.muted{color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin:14px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+a{color:var(--accent)}footer{border-top:1px solid var(--line);color:var(--muted);font-size:.92rem}
+/* Fundo do cabeçalho aprovado: imagem discreta sob véu claro/escuro. */
+header{max-width:none;margin:0;padding:30px 0;background-image:linear-gradient(rgba(255,255,255,.84),rgba(255,255,255,.90)),url("../img/fundo-cabecalho.webp");background-size:cover;background-position:center}
+header nav{max-width:880px;margin:auto;padding:0 24px}
+@media(prefers-color-scheme:dark){header{background-image:linear-gradient(rgba(17,24,29,.87),rgba(17,24,29,.92)),url("../img/fundo-cabecalho.webp")}}
+@media(max-width:640px){header{padding:22px 0;background-position:center}}
+table{border-collapse:collapse;margin:14px 0}th,td{border:1px solid var(--line);padding:6px 12px;text-align:right}th:first-child,td:first-child{text-align:left}
+</style></head><body>
+<header><nav><a href="../index.html">Início</a><a href="../ferramentas.html">Ferramentas</a><a href="../painel-fundamentalista/">Painel fundamentalista</a><a href="../notas/index.html">Notas técnicas</a><a href="../curiosidades-matematicas/">Curiosidades matemáticas</a><a href="../leituras.html">Leituras recomendadas</a><a href="../sobre.html">Sobre e contato</a></nav></header>
+<main>
+<h1>A isopleta é ponto de partida, não sentença</h1>
+<p class="muted">O que a NBR 6123:2023 ainda não resolve na velocidade básica do vento.</p>
+<p>Em 2021, publiquei uma proposta à comissão de estudo da NBR 6123: que a norma orientasse o engenheiro a buscar estações meteorológicas próximas da obra e analisar os dados locais antes de fechar a velocidade básica do vento, V0. Não obrigar. Orientar.</p>
+<p>Cinco anos depois, a norma foi revisada. A NBR 6123:2023 substituiu a edição de 1988, reorganizou muita coisa e associou o fator estatístico S3 a períodos de retorno explícitos por grupo de uso da edificação. Mas o mapa de isopletas continuou o mesmo. A velocidade básica segue sendo lida num mapa nacional com linhas de 5 em 5 m/s, e segue definida como a rajada de 3 segundos, a 10 m de altura, em campo aberto e plano, excedida em média uma vez em 50 anos.</p>
+<p>Isso não é necessariamente um defeito. Um mapa nacional precisa ser simples e estável, e a comissão não chegou a consenso sobre um mapa novo. O problema é tratar a leitura do mapa como sentença, sem perguntar o que acontece quando há uma estação meteorológica a poucos quilômetros da obra registrando outra história.</p>
+<h2>O caso que me fez escrever em 2021, e o que eu corrijo nele</h2>
+<p>Num projeto de unidade armazenadora em Ananindeua/PA, a isopleta aplicável era a de Belém: V0 = 30 m/s. Fui olhar os dados históricos do ICEA, o instituto de controle do espaço aéreo, e encontrei, em cerca de 50 anos de registro, uma rajada máxima de 44,76 m/s. Na época, apresentei esse valor como 49,2% superior à velocidade básica.</p>
+<p>Hoje eu não apresentaria assim. O máximo observado numa série não é o nível de retorno de 50 anos. É uma única observação. Para compará-la com a V0, eu precisaria demonstrar que ela foi medida nas condições da definição: altura do anemômetro, exposição do terreno ao redor da estação, tempo de média da rajada, unidade original do registro, controle de qualidade, e se houve mudança de instrumento ou de local ao longo de cinco décadas. Sem isso, 44,76 m/s pode ser um vento extremo real, um erro de registro, uma conversão de unidade malfeita ou uma estação em condição diferente da referência. Eu não demonstrei nada disso em 2021.</p>
+<p>O que o número mostra, e continua mostrando, é a sensibilidade do problema. A pressão dinâmica cresce com o quadrado da velocidade, q = 0,613 · Vk². Se a velocidade de referência fosse 35 m/s em vez de 30, a pressão subiria 36%. Se fosse 40, subiria 78%. Se fosse 44,76, subiria 123%. Erro ou acerto de poucos metros por segundo na V0 não é detalhe de arredondamento: é a diferença entre uma estrutura e outra.</p>
+<table>
+<tr><th>Velocidade de referência (m/s)</th><th>Pressão dinâmica q (N/m²)</th><th>Variação sobre 30 m/s</th></tr>
+<tr><td>30</td><td>552</td><td>—</td></tr>
+<tr><td>33</td><td>668</td><td>+21%</td></tr>
+<tr><td>35</td><td>751</td><td>+36%</td></tr>
+<tr><td>40</td><td>981</td><td>+78%</td></tr>
+<tr><td>44,76</td><td>1.228</td><td>+123%</td></tr>
+</table>
+<p class="muted">Valores ilustrativos, antes dos fatores S1, S2 e S3, só para mostrar a sensibilidade.</p>
+<h2>Por que orientar, e não obrigar</h2>
+<p>A ideia de olhar a estação próxima não é nova. A norma de linhas de transmissão, hoje NBR 5422:2024, há décadas orienta obter dados de vento de registros meteorológicos para o projeto. Mas orientar sem protocolo tem um risco óbvio: cada projetista escolhe a estação, o período e o tratamento que produzem o número que ele quer, para mais ou para menos. Segurança vira opinião.</p>
+<p>Por isso, a proposta que eu defenderia hoje é orientar com protocolo mínimo:</p>
+<ol>
+<li><strong>Identificar a estação e seus metadados</strong>: localização, altura do anemômetro, exposição, histórico de mudanças de instrumento e de local, percentual de falhas por ano.</li>
+<li><strong>Homogeneizar para a condição de referência</strong>: converter as medições para rajada de 3 segundos, a 10 m, em campo aberto e plano. Sem essa conversão, não há comparação com a V0.</li>
+<li><strong>Trabalhar com máximos anuais</strong>, não com todos os dias nem com o máximo único da série, e estimar o nível de retorno com método de valores extremos, declarando o intervalo de confiança.</li>
+<li><strong>Declarar a fonte e suas condições de uso</strong>. No caso do ICEA, o próprio site avisa que os dados são para fins acadêmicos e não para tomada de decisão. Isso não invalida a investigação, mas impede usar o dado bruto como número de projeto.</li>
+<li><strong>Comparar com a isopleta e justificar a decisão</strong>: adotar a V0 do mapa, adotar valor local maior, ou registrar por que a estação próxima não é representativa do sítio da obra.</li>
+</ol>
+<p>Repare que o protocolo protege nos dois sentidos. Ele impede tanto ignorar uma estação que registra ventos sistematicamente maiores que o mapa quanto inflar o projeto com um registro isolado e mal documentado.</p>
+<h2>O que mudou e o que não mudou</h2>
+<p>Mudou a norma: edição nova, S3 com períodos de retorno explícitos, de 15 anos para edificação temporária a 100 anos para edificação essencial. Para um silo ou depósito sem ocupação humana, por exemplo, o grupo correspondente tem S3 mínimo de 0,95 e período de retorno de 37 anos, o que já é uma forma de a norma reconhecer que nem toda estrutura pede o mesmo vento.</p>
+<p>Não mudou o mapa, nem a ausência de orientação sobre dados locais. A pergunta de 2021 continua aberta: quando a estação próxima conta uma história diferente da isopleta, o que o projetista deve fazer com ela?</p>
+<p>Minha resposta continua a mesma, agora com a ressalva que faltava: olhar a estação, sim. Mas com metadado, homogeneização e método de extremos declarados. Isopleta é ponto de partida. Sentença, só depois de conferir o que o vento do lugar tem a dizer, e de saber se o registro merece confiança.</p>
+<p class="muted">Texto reciclado de artigo publicado originalmente em 26/04/2021, com correções técnicas e atualização para a NBR 6123:2023. Nos próximos textos da série: por que período de retorno não se calcula dividindo por 365, e por que teste de aderência não escolhe fonte de dados.</p>
+<p><a href="index.html">Voltar às notas técnicas</a></p>
+</main>
+<footer>Rafael de Jesus Silva Monteiro · Ferramentas abertas e notas técnicas. Conteúdo informativo; não substitui o juízo nem a responsabilidade técnica do profissional.</footer>
+<script data-goatcounter="https://rafaeljsm.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>
