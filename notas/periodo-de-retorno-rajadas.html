@@ -1,0 +1,66 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Período de retorno não se calcula dividindo por 365 — Rafael Monteiro</title>
+<meta name="description" content="Por que extrapolar a distribuição de todas as rajadas diárias não estima o vento de 50 anos, e como usar máximos anuais com GEV, intervalo de confiança ou POT declusterizado.">
+<style>
+:root{color-scheme:light dark;--fg:#17202a;--muted:#5b6b7a;--line:#d8e0e7;--accent:#14532d;--bg:#fff;--card:#f6f8f7}
+@media(prefers-color-scheme:dark){:root{--fg:#e8edf0;--muted:#a7b4be;--line:#34424d;--accent:#7fd6a4;--bg:#11181d;--card:#18222a}}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--fg);background:var(--bg);line-height:1.65}
+header,main,footer{max-width:880px;margin:auto;padding:24px}header{border-bottom:1px solid var(--line)}
+nav{display:flex;gap:16px;flex-wrap:wrap}nav a{color:var(--accent);text-decoration:none;font-weight:600}
+h1{font-size:2rem;line-height:1.2;margin:.4em 0}h2{margin-top:1.8em}.muted{color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin:14px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+a{color:var(--accent)}footer{border-top:1px solid var(--line);color:var(--muted);font-size:.92rem}
+/* Fundo do cabeçalho aprovado: imagem discreta sob véu claro/escuro. */
+header{max-width:none;margin:0;padding:30px 0;background-image:linear-gradient(rgba(255,255,255,.84),rgba(255,255,255,.90)),url("../img/fundo-cabecalho.webp");background-size:cover;background-position:center}
+header nav{max-width:880px;margin:auto;padding:0 24px}
+@media(prefers-color-scheme:dark){header{background-image:linear-gradient(rgba(17,24,29,.87),rgba(17,24,29,.92)),url("../img/fundo-cabecalho.webp")}}
+@media(max-width:640px){header{padding:22px 0;background-position:center}}
+table{border-collapse:collapse;margin:14px 0}th,td{border:1px solid var(--line);padding:6px 12px;text-align:right}th:first-child,td:first-child{text-align:left}
+</style></head><body>
+<header><nav><a href="../index.html">Início</a><a href="../ferramentas.html">Ferramentas</a><a href="../painel-fundamentalista/">Painel fundamentalista</a><a href="../notas/index.html">Notas técnicas</a><a href="../curiosidades-matematicas/">Curiosidades matemáticas</a><a href="../leituras.html">Leituras recomendadas</a><a href="../sobre.html">Sobre e contato</a></nav></header>
+<main>
+<h1>Período de retorno não se calcula dividindo por 365</h1>
+<p class="muted">O erro que cometi com rajadas diárias, e o método correto com máximos anuais.</p>
+<p>Na <a href="nbr-6123-isopleta-velocidade-basica.html">nota anterior desta série</a>, corrigi a comparação que fiz em 2021 entre o máximo observado numa estação próxima e a velocidade básica da isopleta. Nesta, corrijo o passo seguinte do meu próprio cálculo: a forma como estimei o vento de período de retorno de 50 anos a partir da distribuição de todas as rajadas diárias.</p>
+<p>O raciocínio que usei parecia aritmética simples. Se um vento é excedido em média uma vez em 50 anos, e um ano tem 365 dias, então, na distribuição das rajadas diárias, ele corresponderia ao quantil de 1 − 1/(50 × 365) = 99,9945%. Bastaria ajustar uma distribuição aos dados diários e ler esse quantil.</p>
+<p>A conta do quantil está certa. O que está errado é acreditar que a distribuição ajustada aos dias comuns sabe alguma coisa sobre esse quantil. Não sabe, e dá para demonstrar.</p>
+<h2>A demonstração: o corpo da distribuição não identifica a cauda</h2>
+<p>Considere duas distribuições ajustadas para passar exatamente pelos mesmos dois pontos de uma série hipotética de rajadas diárias: mediana de 8 m/s e percentil 90 de 14 m/s. Uma lognormal e uma Weibull que coincidem nesses dois pontos são, para os dias comuns, praticamente a mesma descrição dos dados. Agora leio nas duas o quantil correspondente a cada período de retorno, pela conversão diária que usei em 2021:</p>
+<table>
+<tr><th>Período de retorno</th><th>Quantil diário</th><th>Lognormal (m/s)</th><th>Weibull (m/s)</th><th>Divergência</th></tr>
+<tr><td>1 ano</td><td>99,726%</td><td>26,9</td><td>21,7</td><td>+24%</td></tr>
+<tr><td>10 anos</td><td>99,973%</td><td>36,2</td><td>25,3</td><td>+43%</td></tr>
+<tr><td>50 anos</td><td>99,9945%</td><td>43,3</td><td>27,5</td><td>+57%</td></tr>
+<tr><td>100 anos</td><td>99,997%</td><td>46,6</td><td>28,4</td><td>+64%</td></tr>
+</table>
+<p>Exemplo ilustrativo, com parâmetros declarados, só para mostrar o mecanismo. As duas curvas concordam onde há dados e divergem onde não há. No quantil de 50 anos, a diferença é de quase 16 m/s, e como a pressão dinâmica cresce com o quadrado da velocidade, isso é a diferença entre uma pressão e outra quase duas vezes e meia maior. Nenhum dos dois números é uma estimativa: são duas extrapolações de duas formas funcionais escolhidas por mim, e os dados diários não têm como arbitrar entre elas.</p>
+<p>Não é um problema do exemplo. Nos meus artigos de 2021, as duas distribuições que ajustei às rajadas diárias divergiram cerca de 30% no nível de retorno. Na época, tratei um dos números como resultado. Hoje eu leio aquela divergência como o resultado honesto do exercício: ela mede o tamanho do que eu não sabia.</p>
+<h2>Por que os dados diários não resolvem</h2>
+<p>Três razões, em ordem crescente de gravidade.</p>
+<p>Primeiro, quantidade. Dez anos de rajadas diárias são cerca de 3.650 observações. No nível de retorno de 50 anos, o número esperado de excedências em dez anos é 0,2. Ou seja: a região da cauda que eu queria estimar praticamente não aparece na amostra. Ajustar a distribuição inteira e extrapolar até o quantil de 99,9945% é pedir à forma funcional que invente o que os dados não contêm, e formas diferentes inventam coisas diferentes, como a tabela mostra.</p>
+<p>Segundo, os dias comuns dominam o ajuste. Um ajuste por máxima verossimilhança a todas as rajadas diárias é governado pelos milhares de dias ordinários, não pelos poucos dias extremos. A distribuição resultante descreve bem o vento de todo dia, que não é o objeto do projeto estrutural. O vento que dimensiona é, por definição, o que quase nunca acontece.</p>
+<p>Terceiro, rajadas diárias não são observações independentes nem identicamente distribuídas. Uma mesma tempestade produz vários dias seguidos de vento forte, e o regime de vento muda com a estação do ano: misturar verão e inverno numa distribuição única mistura populações diferentes. A conversão 1/(50 × 365) pressupõe 365 sorteios independentes por ano da mesma distribuição. Nenhuma das duas hipóteses se sustenta.</p>
+<h2>O método correto: máximos anuais</h2>
+<p>O período de retorno é uma afirmação sobre anos, não sobre dias: o nível de retorno de T anos é o valor excedido em um ano qualquer com probabilidade 1/T. O objeto estatístico natural, portanto, é o máximo de cada ano.</p>
+<p>Com a série de máximos anuais, ajusto uma distribuição de valores extremos generalizada, a GEV, que é a distribuição limite teoricamente fundamentada para máximos de blocos. O nível de retorno sai da inversão direta da função de distribuição: para T = 50, o quantil de 98% da distribuição dos máximos anuais. A Gumbel é o caso particular da GEV com parâmetro de forma igual a zero, e continua útil como referência simples, mas imponho essa restrição só se os dados a aceitarem, não por comodidade.</p>
+<p>Duas obrigações acompanham o método. A primeira é declarar o intervalo de confiança do nível de retorno, por perfil de verossimilhança ou por reamostragem. Com 30 ou 40 máximos anuais, o intervalo do nível de 50 anos é largo, e é exatamente essa largura que informa a decisão: ela diz quanto da aparente precisão é real. Número de retorno sem intervalo é precisão fingida. A segunda é a que já registrei na nota anterior: metadado e homogeneização. Máximo anual de série com mudança de instrumento, de local ou de exposição, sem tratamento, mistura regimes e contamina a cauda justamente onde ela importa.</p>
+<h2>A alternativa quando a série é curta: picos acima de limiar</h2>
+<p>Quando há poucos anos de registro, mas a série diária ou horária é longa, a alternativa defensável é trabalhar só com os picos acima de um limiar alto, o método POT, ajustando uma distribuição de Pareto generalizada aos excessos. Dois cuidados são obrigatórios: declusterizar, isto é, tratar os dias seguidos de uma mesma tempestade como um único evento, ficando com o pico de cada episódio; e escolher o limiar alto o bastante para estar no regime de extremos, mas não tão alto que sobrem meia dúzia de pontos. Feito isso, o método usa a informação dos eventos extremos sem deixar os dias comuns governarem o ajuste, que era o defeito central do meu cálculo de 2021.</p>
+<h2>O que eu faria hoje, em protocolo</h2>
+<ol>
+<li>Definir o período de retorno pela consequência da estrutura, como a NBR 6123:2023 já associa ao fator S3 por grupo de uso, e não por hábito.</li>
+<li>Levantar a série da estação com metadados completos e homogeneizar para a condição de referência: rajada de 3 segundos, a 10 m, em campo aberto e plano.</li>
+<li>Extrair os máximos anuais e ajustar a GEV, com a Gumbel como caso de comparação.</li>
+<li>Se a série anual for curta e houver série diária longa e homogênea, confrontar com POT declusterizado.</li>
+<li>Declarar o nível de retorno sempre com intervalo de confiança, tamanho da série e tratamento de falhas e mudanças de exposição.</li>
+<li>Comparar com a isopleta e justificar a decisão, como propus na nota anterior.</li>
+</ol>
+<p>A lição prática é curta: período de retorno é propriedade da distribuição dos máximos, não um quantil distante da distribuição dos dias comuns. Quem ajusta a distribuição errada e extrapola até 99,9945% não está estimando o vento de 50 anos. Está escolhendo, sem perceber, entre respostas que divergem dezenas de por cento conforme a curva que resolveu desenhar. Eu fiz isso em 2021. O conserto não é uma curva melhor: é trocar o objeto, de todos os dias para os máximos de cada ano, e declarar a incerteza que sobra.</p>
+<p class="muted"><em>Texto reciclado de artigos publicados originalmente em 2021 sobre a distribuição de rajadas máximas de vento, com a correção do cálculo do período de retorno. Na próxima nota da série: por que teste de aderência não escolhe fonte de dados.</em></p>
+<p><a href="index.html">Voltar às notas técnicas</a></p>
+</main>
+<footer>Rafael de Jesus Silva Monteiro · Ferramentas abertas e notas técnicas. Conteúdo informativo; não substitui o juízo nem a responsabilidade técnica do profissional.</footer>
+<script data-goatcounter="https://rafaeljsm.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>
